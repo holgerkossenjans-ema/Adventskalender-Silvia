@@ -227,9 +227,10 @@ const today=(!preview&&now.getFullYear()===2026&&now.getMonth()===11&&now.getDat
 const order=[7,15,24,2,21,11,4,18,9,13,1,20,16,6,23,10,3,14,19,8,22,5,12,17];
 const wide=new Set([1,7,11,13,18,22]);   // doppelt breit
 const tall=new Set([6,15,20]);         // doppelt hoch
-const KEY='silvia2026-geoeffnet';
-let seen={};try{seen=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
+const KEY='silvia2026-tuerchen-v2';
+let seen={};
+if(!preview){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in s)if(+k>=1&&+k<=available)seen[k]=true}catch(e){}}
+const save=()=>{if(preview)return;try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
 
 const $=id=>document.getElementById(id);
 const grid=$('grid'),modal=$('modal');
